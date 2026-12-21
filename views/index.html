@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Gestor de tareas</title>
+
+    <link rel="stylesheet" href="../styles/general.css">
+    <link rel="stylesheet" href="../styles/home.css">
+    <link rel="stylesheet" href="../styles/formulario.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <aside class="sidebar">
+
+            <h1 class="logo">
+                <span class="foto-perfil">
+                    <img src="../img/el-jefe.jpg" alt="">
+                </span>
+                TaskFlow
+            </h1>
+
+            <nav class="menu" aria-label="Filtros de tareas">
+
+                <h2>Menu</h2>
+
+                <button class="filtro activo" id="todas" aria-pressed="true">
+                    <img class="icono" src="../img/todas.png" alt="">
+                    Todas las tareas
+                </button>
+
+                <button class="filtro" id="pendientes" aria-pressed="false">
+                    <img class="icono" src="../img/pendientes.png" alt="">
+                    Pendientes
+                </button>
+
+                <button class="filtro" id="completadas" aria-pressed="false">
+                    <img class="icono" src="../img/completadas.png" alt="">
+                    Completadas
+                </button>
+
+                <button class="filtro" id="prioridad-alta" aria-pressed="false">
+                    <img class="icono" src="../img/prioridad-alta.png" alt="">
+                    Prioridad alta
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <main class="contenido">
+
+            <header class="encabezado">
+                <h2>Gestor de tareas</h2>
+            </header>
+
+            <section class="panel-tareas" aria-label="Tareas">
+
+                <div class="barra-superior">
+
+                    <div class="buscador">
+
+                        <img class="icono" src="../img/buscar.png" alt="">
+
+                        <input type="search" id="buscador"
+                            placeholder="Buscar tarea..."
+                            aria-label="Buscar tarea">
+
+                    </div>
+
+                    <button class="btn-principal" id="btn-nueva-tarea">
+                        + Nueva tarea
+                    </button>
+
+                </div>
+
+                <div class="contadores" aria-live="polite">
+
+                    <p>Pendientes (<span id="contador-pendientes">0</span>)</p>
+
+                    <p>Completadas (<span id="contador-completadas">0</span>)</p>
+
+                </div>
+
+                <div class="lista-tareas" id="lista-tareas"></div>
+
+                <p class="sin-tareas" id="sin-tareas">
+                    Todavia no tienes tareas registradas.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <template id="plantilla-tarea">
+
+        <article class="tarjeta-tarea">
+
+            <div class="cabecera-tarea">
+
+                <span class="prioridad"></span>
+
+                <span class="estado">Pendiente</span>
+
+            </div>
+
+            <h3></h3>
+
+            <p class="descripcion"></p>
+
+            <div class="fecha-tarea">
+
+                <img class="icono" src="../img/calendario.png" alt="">
+                <span class="fecha"></span>
+
+            </div>
+
+            <div class="acciones-tarea">
+
+                <button class="btn-completar">Completar</button>
+
+                <button class="btn-editar">Editar</button>
+
+                <button class="btn-eliminar">Eliminar</button>
+
+            </div>
+
+        </article>
+
+    </template>
+
+    <dialog class="modal-tarea" id="modal-tarea" aria-labelledby="titulo-modal">
+
+        <div class="encabezado-modal">
+
+            <h2 id="titulo-modal">Nueva tarea</h2>
+
+            <button type="button" class="btn-cerrar" id="btn-cerrar" aria-label="Cerrar">X</button>
+
+        </div>
+
+        <form id="form-tarea" method="dialog">
+
+            <div class="grupo-formulario">
+
+                <label for="titulo">Titulo *</label>
+
+                <input type="text" id="titulo"
+                    placeholder="Escribe el titulo de la tarea"
+                    aria-describedby="mensaje-error" required>
+
+            </div>
+
+            <div class="grupo-formulario">
+
+                <label for="descripcion">Descripcion</label>
+
+                <textarea id="descripcion" rows="5"
+                    placeholder="Escribe una descripcion..."></textarea>
+
+            </div>
+
+            <div class="grupo-formulario">
+
+                <label for="prioridad">Prioridad</label>
+
+                <select id="prioridad" required>
+                    <option value="baja">Baja</option>
+                    <option value="media" selected>Media</option>
+                    <option value="alta">Alta</option>
+                </select>
+
+            </div>
+
+            <p class="mensaje-error" id="mensaje-error" role="alert"></p>
+
+            <div class="acciones-formulario">
+
+                <button type="button" class="btn-cancelar" id="btn-cancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-principal" id="btn-guardar">
+                    Guardar tarea
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="../scripts/storage.js"></script>
+    <script src="../scripts/tareas.js"></script>
+    <script src="../scripts/main.js"></script>
+
+</body>
+</html>

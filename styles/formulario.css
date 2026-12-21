@@ -1,0 +1,141 @@
+.modal-tarea {
+    width: 90%;
+    max-width: 480px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 30px;
+    border: none;
+    border-radius: 15px;
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+}
+
+.modal-tarea::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.encabezado-modal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-modal h2 {
+    font-size: 24px;
+    color: var(--color-texto);
+}
+
+.btn-cerrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background-color: transparent;
+    color: var(--color-secundario);
+    font-size: 28px;
+    transition: background-color 0.3s;
+}
+
+.btn-cerrar:hover {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+#form-tarea {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grupo-formulario label {
+    font-size: 15px;
+    color: var(--color-texto);
+}
+
+.grupo-formulario input,
+.grupo-formulario textarea,
+.grupo-formulario select {
+    width: 100%;
+    background-color: var(--color-blanco);
+}
+
+.grupo-formulario textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.grupo-formulario select {
+    cursor: pointer;
+}
+
+.mensaje-error {
+    color: var(--color-error);
+    font-size: 14px;
+}
+
+.mensaje-error:empty {
+    display: none;
+}
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.btn-cancelar {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 12px 20px;
+    transition: background-color 0.3s;
+}
+
+.btn-cancelar:hover {
+    background-color: var(--color-borde);
+}
+
+@media (max-width: 640px) {
+    .modal-tarea {
+        padding: 20px;
+    }
+
+    .encabezado-modal {
+        margin-bottom: 16px;
+    }
+
+    .encabezado-modal h2 {
+        font-size: 20px;
+    }
+
+    #form-tarea {
+        gap: 16px;
+    }
+
+    .grupo-formulario input,
+    .grupo-formulario textarea,
+    .grupo-formulario select {
+        font-size: 16px;
+    }
+
+    .acciones-formulario {
+        gap: 8px;
+        margin-top: 0;
+    }
+
+    .acciones-formulario button {
+        flex: 1;
+        font-size: 14px;
+        padding: 12px 6px;
+    }
+}
